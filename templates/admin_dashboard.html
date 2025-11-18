@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Admin Dashboard</h2>
+    <p>Manage student registrations.</p>
+
+    <!-- Statistics Cards -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <h4>Total Students</h4>
+            <p>{{ stats.total }}</p>
+        </div>
+        <div class="stat-card">
+            <h4>Pending</h4>
+            <p>{{ stats.pending }}</p>
+        </div>
+        <div class="stat-card">
+            <h4>Approved</h4>
+            <p>{{ stats.approved }}</p>
+        </div>
+        <div class="stat-card">
+            <h4>Rejected</h4>
+            <p>{{ stats.rejected }}</p>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-container">
+        <form method="GET" action="{{ url_for('admin_dashboard') }}">
+            <input type="text" name="name" placeholder="Search by Name" value="{{ search_params.name }}">
+            <input type="text" name="department" placeholder="Search by Department" value="{{ search_params.department }}">
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="pending" {% if search_params.status == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="approved" {% if search_params.status == 'approved' %}selected{% endif %}>Approved</option>
+                <option value="rejected" {% if search_params.status == 'rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+            <button type="submit" class="btn">Search</button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Clear</a>
+        </form>
+    </div>
+
+    <!-- Student List Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if students_data %}
+                    {% for student, user in students_data %}
+                    <tr>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>
+                            <span class="status-badge status-{{ student.status }}">{{ student.status }}</span>
+                        </td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('view_student', student_id=student.id) }}" class="btn btn-sm">View</a>
+                            
+                            {% if student.status == 'pending' %}
+                            <form method="POST" action="{{ url_for('approve_student', student_id=student.id) }}" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-approve">Approve</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('reject_student', student_id=student.id) }}" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-reject">Reject</button>
+                            </form>
+                            {% endif %}
+                            
+                            <!-- NEW DELETE BUTTON -->
+                            <!-- Note: This passes user.id, not student.id -->
+                            <form method="POST" action="{{ url_for('delete_student', user_id=user.id) }}" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-reject">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="5">No students found.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

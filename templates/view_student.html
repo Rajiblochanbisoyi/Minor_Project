@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}View Student - {{ user.name }}{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('admin_dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+    <h2>Student Details: {{ user.name }}</h2>
+
+    <!-- Action Buttons -->
+    <div class="profile-card">
+        <h3>Actions</h3>
+        <p><strong>Current Status:</strong> <span class="status-badge status-{{ student.status }}">{{ student.status }}</span></p>
+        <div class="action-buttons">
+            {% if student.status != 'approved' %}
+            <form method="POST" action="{{ url_for('approve_student', student_id=student.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-approve">Approve Student</button>
+            </form>
+            {% endif %}
+            {% if student.status != 'rejected' %}
+            <form method="POST" action="{{ url_for('reject_student', student_id=student.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-reject">Reject Student</button>
+            </form>
+            {% endif %}
+            <form method="POST" action="{{ url_for('delete_student', user_id=user.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-reject">Delete User</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <h3>Student Information</h3>
+        <div class="profile-details">
+            <div class="profile-photo">
+                {% if student.photo_path %}
+                <img src="{{ url_for('uploaded_file', filename=student.photo_path) }}" alt="Student Photo">
+                {% else %}
+                <div class->No Photo</div>
+                {% endif %}
+            </div>
+            <div class="profile-data">
+                <p><strong>Name:</strong> {{ user.name }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Phone:</strong> {{ student.phone or 'N/A' }}</p>
+                <p><strong>Address:</strong> {{ student.address or 'N/A' }}</p>
+                <p><strong>Gender:</strong> {{ student.gender or 'N/A' }}</p>
+                <p><strong>Department:</strong> {{ student.department or 'N/A' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <h3>Uploaded Documents</h3>
+        <p>
+            <strong>ID Proof:</strong> 
+            <a href="{{ url_for('uploaded_file', filename=student.id_proof_path) }}" target="_blank" class="btn">View ID Proof</a>
+        </p>
+        <p>
+            <strong>Photo:</strong> 
+            <a href="{{ url_for('uploaded_file', filename=student.photo_path) }}" target="_blank" class="btn">View Photo</a>
+        </p>
+        <!-- This iframe shows the ID proof directly on the page -->
+        {% if student.id_proof_path %}
+        <iframe src="{{ url_for('uploaded_file', filename=student.id_proof_path) }}" width="100%" height="500px" title="ID Proof Preview"></iframe>
+        {% else %}
+        <p>No ID proof uploaded.</p>
+        {% endif %}
+    </div>
+{% endblock %}

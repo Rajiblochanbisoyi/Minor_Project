@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmation - {{ user.name }}</title>
+    <style>
+        /* Basic styling for printing */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            padding: 25px;
+        }
+        h1, h2 {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        .profile-details {
+            display: flex;
+            gap: 20px;
+        }
+        .profile-photo img {
+            max-width: 150px;
+            border: 1px solid #ddd;
+        }
+        .profile-data p {
+            margin: 5px 0;
+        }
+        .status-badge {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .status-approved {
+            color: #28a745;
+            background-color: #e9f7eb;
+            border: 1px solid #28a745;
+        }
+        .print-button {
+            display: block;
+            width: 200px;
+            margin: 30px auto 0;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        /* Print-specific styles */
+        @media print {
+            .print-button {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+            .container {
+                border: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration System</h1>
+        <h2>Registration Confirmation</h2>
+        
+        <div class="status-badge status-approved">
+            REGISTRATION APPROVED
+        </div>
+
+        <div class="profile-details">
+            <div class="profile-photo">
+                {% if student.photo_path %}
+                <img src="{{ url_for('uploaded_file', filename=student.photo_path) }}" alt="Student Photo">
+                {% else %}
+                <p>[No Photo]</p>
+                {% endif %}
+            </div>
+            <div class="profile-data">
+                <p><strong>Name:</strong> {{ user.name }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Phone:</strong> {{ student.phone or 'N/A' }}</p>
+                <p><strong>Address:</strong> {{ student.address or 'N/A' }}</p>
+                <p><strong>Gender:</strong> {{ student.gender or 'N/A' }}</p>
+                <p><strong>Department:</strong> {{ student.department or 'N/A' }}</p>
+                <p><strong>Registration ID:</strong> STU-{{ student.id }}</p>
+                <p><strong>User ID:</strong> USR-{{ user.id }}</p>
+            </div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">Print this Page</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Welcome, {{ user.name }}!</h2>
+    <p>This is your student dashboard. You can check your registration status and profile information here.</p>
+
+    <div class="profile-card">
+        <h3>Registration Status</h3>
+        
+        <!-- Show different message based on status -->
+        {% if student.status == 'pending' %}
+            <div class="status-badge status-pending">Pending Approval</div>
+            <p>Your registration is currently being reviewed by an administrator. Please check back later.</p>
+        {% elif student.status == 'approved' %}
+            <div class="status-badge status-approved">Approved</div>
+            <p>Congratulations! Your registration has been approved.</p>
+            <a href="{{ url_for('student_confirmation') }}" class="btn btn-primary">View/Print Confirmation</a>
+        {% elif student.status == 'rejected' %}
+            <div class="status-badge status-rejected">Rejected</div>
+            <p>We regret to inform you that your registration has been rejected. Please contact the administration for more details.</p>
+        {% endif %}
+    </div>
+
+    <div class="profile-card">
+        <h3>My Information</h3>
+        <div class="profile-details">
+            <div class="profile-photo">
+                {% if student.photo_path %}
+                <img src="{{ url_for('uploaded_file', filename=student.photo_path) }}" alt="Your Photo">
+                {% else %}
+                <div class="placeholder-photo">No Photo</div>
+                {% endif %}
+            </div>
+            <div class="profile-data">
+                <p><strong>Name:</strong> {{ user.name }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Phone:</strong> {{ student.phone or 'N/A' }}</p>
+                <p><strong>Address:</strong> {{ student.address or 'N/A' }}</p>
+                <p><strong>Gender:</strong> {{ student.gender or 'N/A' }}</p>
+                <p><strong>Department:</strong> {{ student.department or 'N/A' }}</p>
+                <p><strong>ID Proof:</strong> 
+                    <a href="{{ url_for('uploaded_file', filename=student.id_proof_path) }}" target="_blank">View ID Proof</a>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

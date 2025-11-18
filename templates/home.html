@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Student Registration{% endblock %}
+
+{% block content %}
+    <div class="page-center">
+        <h1>Welcome to the Student Registration System</h1>
+        <p>Your one-stop portal to register for the upcoming academic year.</p>
+        
+        {% if not session.user_id %}
+        <div class="cta-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Register Now</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary btn-large">Login</a>
+        </div>
+        {% else %}
+        <div class="cta-buttons">
+            {% if session.role == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary btn-large">Go to Admin Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary btn-large">Go to My Dashboard</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
