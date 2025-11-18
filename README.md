@@ -1,0 +1,2 @@
+# Minor_Project
+Student_Registration_System
